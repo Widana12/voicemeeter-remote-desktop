@@ -1,0 +1,51 @@
+{
+  "name": "vm-remote-desktop",
+  "productName": "VM Remote",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PC companion for VM Remote — tray app that runs the Voicemeeter remote agent and shows pairing info",
+  "author": "Senryuu",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "node scripts/build-dist.cjs"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "id.senryuu.vmremote.desktop",
+    "productName": "VM Remote",
+    "artifactName": "VM-Remote-Desktop-${version}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "build/icon.png",
+      "build/tray.png"
+    ],
+    "extraResources": [
+      {
+        "from": "../vm-agent",
+        "to": "agent",
+        "filter": [
+          "server.mjs",
+          "vm-helper.ps1",
+          "app/**"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}

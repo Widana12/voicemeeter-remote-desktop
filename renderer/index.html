@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+<title>VM Remote</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 108 108" width="34" height="34">
+        <rect x="0" y="0" width="108" height="108" rx="24" fill="#0b0f14" />
+        <rect x="30" y="22" width="6" height="64" rx="3" fill="#223044" />
+        <rect x="51" y="22" width="6" height="64" rx="3" fill="#223044" />
+        <rect x="72" y="22" width="6" height="64" rx="3" fill="#223044" />
+        <rect x="25" y="52" width="16" height="11" rx="4" fill="#ffb454" />
+        <rect x="46" y="33" width="16" height="11" rx="4" fill="#3ddc97" />
+        <rect x="67" y="62" width="16" height="11" rx="4" fill="#5b9dff" />
+      </svg>
+    </div>
+    <div>
+      <h1>VM Remote</h1>
+      <p class="sub">Voicemeeter Companion</p>
+    </div>
+  </div>
+  <span id="status" class="pill pill-wait"><i></i><span id="statusText">Starting…</span></span>
+</header>
+
+<main>
+  <p id="logLine" class="logline hidden"></p>
+
+  <section class="card">
+    <h2>This PC</h2>
+    <div class="row">
+      <span class="label">PC name</span>
+      <span class="value strong" id="pcName">—</span>
+    </div>
+    <div class="row">
+      <span class="label">Address</span>
+      <span class="value mono" id="address">—</span>
+      <button class="mini" data-copy="address" type="button">Copy</button>
+    </div>
+    <div class="row">
+      <span class="label">MAC</span>
+      <span class="value mono" id="mac">—</span>
+    </div>
+    <div class="row">
+      <span class="label">Last phone</span>
+      <span class="value" id="lastClient">No phone connected yet</span>
+    </div>
+  </section>
+
+  <section class="card accent">
+    <h2>Pair your phone</h2>
+    <p class="hint">
+      Open <b>VM Remote</b> on your phone and tap <b>Auto search for PC</b>. This PC answers
+      automatically and fills in the address and MAC address — then enter the pairing code once.
+    </p>
+    <div class="code-row">
+      <code id="token" class="code">••••••••</code>
+      <button id="toggleToken" class="mini" type="button">Show</button>
+      <button id="newToken" class="mini" type="button">New code</button>
+      <button class="mini primary" data-copy="token" type="button">Copy</button>
+    </div>
+    <p class="foot" id="discoveryNote">Auto search answers on UDP 8797. Phone and PC must be on the same Wi-Fi.</p>
+  </section>
+
+  <section class="card">
+    <h2>What you can control</h2>
+    <p class="hint tight">
+      Input strips and output buses in Voicemeeter Standard, Banana and Potato: faders, mute, solo,
+      mono, routing, Comp / Gate / Denoiser, EQ, IntelliPan, Colour, FX sends and returns, bus modes,
+      labels and audio devices.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Startup</h2>
+    <div class="row switch-row">
+      <div>
+        <div class="value strong">Open at login</div>
+        <div class="label">Start VM Remote automatically when you sign in to Windows.</div>
+      </div>
+      <label class="switch">
+        <input id="loginToggle" type="checkbox" />
+        <span></span>
+      </label>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="version">v—</span>
+  <button id="quit" class="link" type="button">Quit VM Remote</button>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
