@@ -5,8 +5,8 @@ Windows tray companion for **VM Remote** — the Voicemeeter remote-control app.
 | Part | Repository | What it is |
 | --- | --- | --- |
 | **VM Remote Desktop** | this repo | Windows tray app for the PC: bundled agent, pairing code |
-| VM Agent | [vm-agent](https://github.com/Widana12/vm-agent) | the Node HTTP agent that runs on the PC (bundled inside this app) |
-| VM Remote | [vm-remote-android-app](https://github.com/Widana12/vm-remote-android-app) | Android app that controls Voicemeeter |
+| VM Agent | [voicemeeter-agent](https://github.com/Widana12/voicemeeter-agent) | the Node HTTP agent that runs on the PC (bundled inside this app) |
+| VM Remote | [voicemeeter-remote-android](https://github.com/Widana12/voicemeeter-remote-android) | Android app that controls Voicemeeter |
 
 ## Features
 
@@ -54,16 +54,21 @@ npm install
 npx electron .
 ```
 
-When run unpackaged the app uses `../vm-agent` as the agent folder and `../vm-agent/config.json` as the config unless `VM_AGENT_CONFIG` is set.
+When run unpackaged the app uses `../vm-agent` as the agent folder and `../vm-agent/config.json` as the config unless `VM_AGENT_CONFIG` is set — so clone the agent repo into a folder named `vm-agent` next to this one (see Build).
 
 ## Build
 
-The portable exe bundles the agent, so clone [vm-agent](https://github.com/Widana12/vm-agent) **next to this folder** first:
+The portable exe bundles the agent, so clone [voicemeeter-agent](https://github.com/Widana12/voicemeeter-agent) **next to this folder** first, using the folder names shown (the build reads `../vm-agent`):
 
 ```
 your-workspace/
-  vm-agent/            <- sibling folder, agent files are bundled from here
+  vm-agent/            <- clone of voicemeeter-agent; agent files are bundled from here
   vm-remote-desktop/   <- this repo
+```
+
+```powershell
+git clone https://github.com/Widana12/voicemeeter-agent vm-agent
+git clone https://github.com/Widana12/voicemeeter-remote-desktop vm-remote-desktop
 ```
 
 ```powershell
