@@ -16,7 +16,7 @@ Windows tray companion for **VM Remote** — the Voicemeeter remote-control app.
 - **Auto search** — the agent answers discovery probes on **UDP 8797**, so **Auto search for PC** in the phone app finds this PC (name, address, port) without typing anything.
 - **Pairing window** — PC name, LAN address (copy), MAC address, last phone connection, pairing code (Show / Hide / Copy) and Open at login.
 - **Tray icon** — closing the window keeps the app in the tray. The tray menu shows the status, copies the pairing code or address, has Open at login, and Quit.
-- **Open at login** — start VM Remote automatically when you sign in to Windows.
+- **Open at login** — starts VM Remote hidden in the tray when you sign in to Windows, with no taskbar button. Click the tray icon to open the window on the taskbar.
 
 ## How it works
 

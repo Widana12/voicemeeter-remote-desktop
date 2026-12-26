@@ -88,7 +88,7 @@ $('newToken').addEventListener('click', async () => {
 $('loginToggle').addEventListener('change', async (event) => {
   const value = await window.vmRemote.setOpenAtLogin(event.target.checked);
   event.target.checked = Boolean(value);
-  toast(value ? 'VM Remote will open at login' : 'Open at login turned off');
+  toast(value ? 'VM Remote will start hidden in the tray at login' : 'Open at login turned off');
 });
 
 $('quit').addEventListener('click', () => {

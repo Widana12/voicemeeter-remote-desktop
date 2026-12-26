@@ -22,6 +22,7 @@ let restartDelay = 1500;
 let pollTimer = null;
 let lastPushed = '';
 let pendingRestart = false;
+let startHidden = process.argv.includes('--hidden');
 
 const agentLog = [];
 const state = {
@@ -34,7 +35,9 @@ const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
 } else {
-  app.on('second-instance', () => showWindow());
+  app.on('second-instance', (_event, argv) => {
+    if (!argv.includes('--hidden')) showWindow();
+  });
   app.whenReady().then(() => {
     ensureConfig();
     startAgent();
@@ -232,13 +235,19 @@ async function poll() {
   pushState();
 }
 
+function loginPath() {
+  return process.env.PORTABLE_EXECUTABLE_FILE || process.execPath;
+}
+
 function loginArgs() {
-  return app.isPackaged ? [] : [path.resolve(__dirname)];
+  const args = app.isPackaged ? [] : [path.resolve(__dirname)];
+  if (process.platform === 'win32') args.push('--hidden');
+  return args;
 }
 
 function loginEnabled() {
   try {
-    return app.getLoginItemSettings({ path: process.execPath, args: loginArgs() }).openAtLogin;
+    return app.getLoginItemSettings({ path: loginPath(), args: loginArgs() }).openAtLogin;
   } catch {
     return false;
   }
@@ -246,7 +255,7 @@ function loginEnabled() {
 
 function setLogin(enabled) {
   try {
-    app.setLoginItemSettings({ openAtLogin: Boolean(enabled), path: process.execPath, args: loginArgs() });
+    app.setLoginItemSettings({ openAtLogin: Boolean(enabled), path: loginPath(), args: loginArgs() });
   } catch {}
   return loginEnabled();
 }
@@ -284,10 +293,12 @@ function pushState() {
 }
 
 function showWindow() {
+  startHidden = false;
   if (!mainWindow) {
     createWindow();
     return;
   }
+  mainWindow.setSkipTaskbar(false);
   if (mainWindow.isMinimized()) mainWindow.restore();
   mainWindow.show();
   mainWindow.focus();
@@ -342,6 +353,7 @@ function createWindow() {
     icon: path.join(__dirname, 'build', 'icon.png'),
     autoHideMenuBar: true,
     show: false,
+    skipTaskbar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -351,13 +363,17 @@ function createWindow() {
   });
   mainWindow.loadFile(path.join(__dirname, 'renderer', 'index.html'));
   mainWindow.once('ready-to-show', () => {
-    mainWindow.show();
+    if (!startHidden) {
+      mainWindow.setSkipTaskbar(false);
+      mainWindow.show();
+    }
     pushState();
   });
   mainWindow.on('close', (event) => {
     if (!quitting) {
       event.preventDefault();
       mainWindow.hide();
+      mainWindow.setSkipTaskbar(true);
     }
   });
   mainWindow.on('closed', () => { mainWindow = null; });
